@@ -4,7 +4,7 @@ import { fadeUp, viewport } from "@/lib/motion";
 type SectionHeaderProps = {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   align?: "left" | "center";
   headingTag?: "h1" | "h2";
 };
@@ -29,7 +29,7 @@ export function SectionHeader({
     >
       <p className="eyebrow">{eyebrow}</p>
       <HeadingTag className="section-title">{title}</HeadingTag>
-      <p className="section-copy">{description}</p>
+      {description ? <p className="section-copy">{description}</p> : null}
     </motion.div>
   );
 }
